@@ -34,7 +34,7 @@ public class EditPasswordController {
     @GetMapping("/account/password/edit")
     public String editForm(Authentication authentication, Model model) {
         Account account = accountService.getByUsername(authentication.getName());
-        EditPasswordForm form = new EditPasswordForm(null, null, account.getVersionNo());
+        EditPasswordForm form = new EditPasswordForm(null, null, null, account.getVersionNo());
         model.addAttribute("editPasswordForm", form);
         return "account/password-edit";
     }
@@ -47,9 +47,8 @@ public class EditPasswordController {
         }
 
         try {
-            Account account = form.toAccount();
-            account.setUsername(authentication.getName());
-            accountService.updatePassword(account);
+            EditPasswordDto dto = form.toEditPasswordDto(authentication.getName());
+            accountService.updatePassword(dto);
         } catch (OptimisticLockingFailureException e) {
             result.reject(e.getMessage());
             return "account/password-edit";

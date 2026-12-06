@@ -35,19 +35,24 @@ public class AccountService {
         return account;
     }
 
-    public void updatePassword(Account account) {
+    public void updatePassword(EditPasswordDto dto) {
 
-        List<PasswordHistory> list = passwordHistoryMapper.findRecentByUsername(account.getUsername(),
+        List<PasswordHistory> list = passwordHistoryMapper.findRecentByUsername(dto.username(),
                 PASSWORD_HISTRY_LIMIT);
         for (PasswordHistory passwordHistory : list) {
-            if (passwordEncoder.matches(account.getPassword(), passwordHistory.getPassword())){
-                throw new AppException("ME904");
+            if (passwordEncoder.matches(dto.newPassword(), passwordHistory.getPassword())) {
+                throw new AppException(MessageConst.ME904);
             }
         }
 
+        Account acount = accountMapper.findByUsername(dto.username());
+        if (!passwordEncoder.matches(dto.password(), acount.getPassword())) {
+            throw new AppException(MessageConst.ME905);
+        }
+
         Account acc = new Account();
-        BeanUtils.copyProperties(account, acc);
-        acc.setPassword(passwordEncoder.encode(account.getPassword()));
+        BeanUtils.copyProperties(dto, acc);
+        acc.setPassword(passwordEncoder.encode(dto.newPassword()));
         int i = accountMapper.updatePassword(acc);
         if (i == 0) {
             throw new OptimisticLockingFailureException(MessageConst.ME901);

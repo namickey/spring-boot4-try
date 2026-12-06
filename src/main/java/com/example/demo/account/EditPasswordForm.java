@@ -1,20 +1,20 @@
 package com.example.demo.account;
 
 import org.hibernate.validator.constraints.Length;
-import org.springframework.beans.BeanUtils;
 
 import com.example.demo.core.validator.CharTypes;
 
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.ToString;
 
 public record EditPasswordForm(
 
-        @NotBlank @Length(min = 2, max = 10) @CharTypes @ToString.Exclude String newPassword,
+        @NotBlank @Length(min = 4, max = 30) @CharTypes String password,
 
-        @NotBlank @Length(min = 2, max = 10) @CharTypes @ToString.Exclude String reNewPassword,
+        @NotBlank @Length(min = 4, max = 30) @CharTypes String newPassword,
+
+        @NotBlank @Length(min = 4, max = 30) @CharTypes String reNewPassword,
 
         @NotNull Integer versionNo
 
@@ -24,10 +24,13 @@ public record EditPasswordForm(
         return newPassword != null && newPassword.equals(reNewPassword);
     }
 
-    public Account toAccount() {
-        Account account = new Account();
-        BeanUtils.copyProperties(this, account);
-        account.setPassword(newPassword);
-        return account;
+    public EditPasswordDto toEditPasswordDto(String username) {
+        EditPasswordDto dto = new EditPasswordDto(username, password, newPassword, versionNo);
+        return dto;
+    }
+
+    @Override
+    public String toString() {
+        return "EditPasswordForm[versionNo=" + versionNo + "]";
     }
 }
