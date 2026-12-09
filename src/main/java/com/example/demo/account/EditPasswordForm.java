@@ -10,7 +10,7 @@ import jakarta.validation.constraints.NotNull;
 
 public record EditPasswordForm(
 
-        @NotBlank @Length(min = 4, max = 30) @CharTypes String password,
+        @NotBlank String password,
 
         @NotBlank @Length(min = 4, max = 30) @CharTypes String newPassword,
 

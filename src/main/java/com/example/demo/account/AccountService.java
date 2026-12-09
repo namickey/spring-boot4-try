@@ -37,17 +37,22 @@ public class AccountService {
 
     public void updatePassword(EditPasswordDto dto) {
 
+        Account acount = accountMapper.findByUsername(dto.username());
+        if (!passwordEncoder.matches(dto.password(), acount.getPassword())) {
+            loginFailure(dto.username());
+            throw new AppException(MessageConst.ME905);
+        }
+
+        if (dto.password().equals(dto.newPassword())) {
+            throw new AppException(MessageConst.ME906);
+        }
+
         List<PasswordHistory> list = passwordHistoryMapper.findRecentByUsername(dto.username(),
                 PASSWORD_HISTRY_LIMIT);
         for (PasswordHistory passwordHistory : list) {
             if (passwordEncoder.matches(dto.newPassword(), passwordHistory.getPassword())) {
                 throw new AppException(MessageConst.ME904);
             }
-        }
-
-        Account acount = accountMapper.findByUsername(dto.username());
-        if (!passwordEncoder.matches(dto.password(), acount.getPassword())) {
-            throw new AppException(MessageConst.ME905);
         }
 
         Account acc = new Account();
