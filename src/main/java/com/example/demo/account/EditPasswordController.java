@@ -16,7 +16,9 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.core.exception.AppException;
 import com.example.demo.core.message.MessageConst;
+import com.example.demo.core.security.SessionInValidator;
 
+import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 
 @Controller
@@ -25,6 +27,7 @@ public class EditPasswordController {
 
     private final AccountService accountService;
     private final MessageSource messages;
+    private final SessionInValidator sessionInValidator;
 
     @ModelAttribute("passwordInit")
     public boolean passwordInit(Authentication authentication) {
@@ -41,7 +44,7 @@ public class EditPasswordController {
 
     @PostMapping("/account/password/edit")
     public String edit(@Validated EditPasswordForm form, BindingResult result, Authentication authentication,
-            RedirectAttributes redirectAttributes) {
+            RedirectAttributes redirectAttributes, HttpSession httpSession) {
         if (result.hasErrors()) {
             return "account/password-edit";
         }
@@ -56,6 +59,8 @@ public class EditPasswordController {
             result.reject(e.getMessage());
             return "account/password-edit";
         }
+
+        sessionInValidator.expireOtherSessions(authentication.getPrincipal(), httpSession.getId());
 
         redirectAttributes.addFlashAttribute("message",
                 messages.getMessage(MessageConst.MI004, null, Locale.getDefault()));

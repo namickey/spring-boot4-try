@@ -16,6 +16,7 @@ public final class MessageConst {
     public static final String ME904 = "ME904";
     public static final String ME905 = "ME905";
     public static final String ME906 = "ME906";
+    public static final String ME907 = "ME907";
     public static final String ME999 = "ME999";
 
     private MessageConst() {

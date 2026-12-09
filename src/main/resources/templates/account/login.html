@@ -7,6 +7,7 @@
         <h1 class="h3 mb-4">ログイン</h1>
         <div class="alert alert-danger" th:if="${param.locked}" th:text="#{ME902}"></div>
         <div class="alert alert-danger" th:if="${param.error}" th:text="#{ME903}"></div>
+        <div class="alert alert-warning" th:if="${param.expired}" th:text="#{ME907}"></div>
 
         <form th:action="@{/login}" method="post">
             <div class="mb-3">
