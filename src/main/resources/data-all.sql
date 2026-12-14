@@ -7,3 +7,8 @@ INSERT INTO accounts (username, roles, password, password_init, email, lockout, 
 ('root', null, '$2a$11$PoR6oQIydqEMh2a9hPmDneLsBDjd3hTDSvLMDfk11YPBYrkFwrlVu', 0, 'root@xxx', 0, null, 0, null, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 ('user', null, '$2a$11$PoR6oQIydqEMh2a9hPmDneLsBDjd3hTDSvLMDfk11YPBYrkFwrlVu', 0, 'user@xxx', 0, null, 0, null, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
 ('a', null, '$2a$11$PoR6oQIydqEMh2a9hPmDneLsBDjd3hTDSvLMDfk11YPBYrkFwrlVu', 1, 'user@xxx', 0, null, 0, null, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+
+INSERT INTO password_historys (username, edited_at, password, created_at, updated_at) VALUES
+('root', CURRENT_TIMESTAMP, '$2a$11$PoR6oQIydqEMh2a9hPmDneLsBDjd3hTDSvLMDfk11YPBYrkFwrlVu', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('user', CURRENT_TIMESTAMP, '$2a$11$PoR6oQIydqEMh2a9hPmDneLsBDjd3hTDSvLMDfk11YPBYrkFwrlVu', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('a', CURRENT_TIMESTAMP, '$2a$11$PoR6oQIydqEMh2a9hPmDneLsBDjd3hTDSvLMDfk11YPBYrkFwrlVu', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

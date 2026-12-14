@@ -38,8 +38,10 @@ public class AccountService {
     public void updatePassword(EditPasswordDto dto) {
 
         Account acount = accountMapper.findByUsername(dto.username());
+        if (acount.isLocked()) {
+            throw new AppException(MessageConst.ME902);
+        }
         if (!passwordEncoder.matches(dto.password(), acount.getPassword())) {
-            loginFailure(dto.username());
             throw new AppException(MessageConst.ME905);
         }
 

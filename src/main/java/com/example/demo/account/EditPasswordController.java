@@ -18,6 +18,8 @@ import com.example.demo.core.exception.AppException;
 import com.example.demo.core.message.MessageConst;
 import com.example.demo.core.security.SessionInValidator;
 
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 
@@ -44,7 +46,7 @@ public class EditPasswordController {
 
     @PostMapping("/account/password/edit")
     public String edit(@Validated EditPasswordForm form, BindingResult result, Authentication authentication,
-            RedirectAttributes redirectAttributes, HttpSession httpSession) {
+            RedirectAttributes redirectAttributes, HttpSession httpSession, HttpServletRequest request) throws ServletException {
         if (result.hasErrors()) {
             return "account/password-edit";
         }
@@ -56,6 +58,12 @@ public class EditPasswordController {
             result.reject(e.getMessage());
             return "account/password-edit";
         } catch (AppException e) {
+            if (MessageConst.ME905.equals(e.getMessageId())) {
+                accountService.loginFailure(authentication.getName());
+                if (accountService.getByUsername(authentication.getName()).isLocked()) {
+                    request.logout();
+                }
+            }
             result.reject(e.getMessage());
             return "account/password-edit";
         }

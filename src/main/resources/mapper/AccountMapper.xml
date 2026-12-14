@@ -14,6 +14,7 @@
         UPDATE accounts
         SET password = #{password},
             password_init = 0,
+            failed_count = 0,
             updated_at = CURRENT_TIMESTAMP,
             version_no = #{versionNo} + 1
         WHERE username = #{username}
