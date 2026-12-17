@@ -10,6 +10,25 @@
         WHERE username = #{username}
     </select>
 
+    <select id="findAll" resultType="com.example.demo.account.Account">
+        SELECT username, roles, password_init, email, lockout, locked_at, last_login_at, version_no
+        FROM accounts
+        ORDER BY username
+    </select>
+
+    <update id="resetPassword">
+        UPDATE accounts
+        SET password = #{password},
+            password_init = 1,
+            lockout = 0,
+            locked_at = NULL,
+            failed_count = 0,
+            updated_at = CURRENT_TIMESTAMP,
+            version_no = #{versionNo} + 1
+        WHERE username = #{username}
+        AND version_no = #{versionNo}
+    </update>
+
     <update id="updatePassword">
         UPDATE accounts
         SET password = #{password},

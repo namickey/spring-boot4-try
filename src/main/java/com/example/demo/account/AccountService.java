@@ -23,8 +23,39 @@ public class AccountService {
     private final AccountMapper accountMapper;
     private final PasswordEncoder passwordEncoder;
     private final PasswordHistoryMapper passwordHistoryMapper;
+    private final TemporaryPasswordGenerator temporaryPasswordGenerator;
 
     private static final int PASSWORD_HISTRY_LIMIT = 3;
+
+    @Transactional(readOnly = true)
+    public List<Account> findAll() {
+        return accountMapper.findAll();
+    }
+
+    @Transactional(readOnly = true)
+    public Account getResetTarget(String username) {
+        Account account = accountMapper.findByUsername(username);
+        if (account == null) {
+            throw new AppException(MessageConst.ME404);
+        }
+        return account;
+    }
+
+    public String resetPassword(String username, Integer versionNo) {
+        String temporaryPassword = temporaryPasswordGenerator.generate();
+
+        Account account = new Account();
+        account.setUsername(username);
+        account.setPassword(passwordEncoder.encode(temporaryPassword));
+        account.setVersionNo(versionNo);
+        int i = accountMapper.resetPassword(account);
+        if (i == 0) {
+            throw new OptimisticLockingFailureException(MessageConst.ME901);
+        }
+        passwordHistoryMapper.insert(username, account.getPassword());
+        passwordHistoryMapper.deleteOverLimit(username, PASSWORD_HISTRY_LIMIT);
+        return temporaryPassword;
+    }
 
     @Transactional(readOnly = true)
     public Account getByUsername(String username) {

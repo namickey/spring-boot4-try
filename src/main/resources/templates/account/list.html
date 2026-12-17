@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head('ユーザー管理')}"></head>
+<body>
+    <header th:replace="~{fragments/common :: nav}"></header>
+    <main class="container mt-4 mb-5">
+        <h1 class="h3 mb-4">ユーザー管理</h1>
+        <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>ユーザー名</th>
+                        <th>メール</th>
+                        <th>状態</th>
+                        <th>前回ログイン</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="account : ${accounts}">
+                        <td th:text="${account.username}">user</td>
+                        <td th:text="${account.email}">user@xxx</td>
+                        <td>
+                            <span class="badge text-bg-danger" th:if="${account.locked}">ロック中</span>
+                            <span class="badge text-bg-warning" th:if="${account.passwordInit == 1}">初期パスワード</span>
+                            <span class="badge text-bg-secondary" th:if="${!account.locked and account.passwordInit != 1}">通常</span>
+                        </td>
+                        <td th:text="${account.lastLoginAt != null} ? ${#temporals.format(account.lastLoginAt, 'yyyy-MM-dd HH:mm')} : 'なし'">なし</td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-danger" th:if="${account.username != currentUsername}"
+                                th:href="@{/admin/users/{username}/password-reset(username=${account.username})}">パスワード初期化</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

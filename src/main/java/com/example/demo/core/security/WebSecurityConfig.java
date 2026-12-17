@@ -51,6 +51,7 @@ public class WebSecurityConfig {
                                                 .requestMatchers("/articles/*/delete").authenticated()
                                                 .requestMatchers("/articles/*").permitAll()
                                                 .requestMatchers("/h2-console/**").permitAll()
+                                                .requestMatchers("/admin/**").hasRole("ADMIN")
                                                 .anyRequest().authenticated())
                                 .csrf(csrf -> csrf
                                                 .ignoringRequestMatchers("/h2-console/**"))
