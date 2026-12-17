@@ -10,7 +10,7 @@ import lombok.ToString;
 public class Account {
 
     private static final Duration LOCKOUT_DURATION = Duration.ofMinutes(1);
-    
+
     private String username;
 
     private String roles;
@@ -33,11 +33,11 @@ public class Account {
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
-    
+
     private Integer versionNo;
 
     public boolean isLocked() {
         return this.lockout == 1
-                    && this.lockedAt.isAfter(LocalDateTime.now().minus(LOCKOUT_DURATION));
+                && (this.lockedAt == null || this.lockedAt.isAfter(LocalDateTime.now().minus(LOCKOUT_DURATION)));
     }
 }

@@ -62,6 +62,7 @@ public class EditPasswordController {
                 accountService.loginFailure(authentication.getName());
                 if (accountService.getByUsername(authentication.getName()).isLocked()) {
                     request.logout();
+                    return "redirect:/login?locked";
                 }
             }
             result.reject(e.getMessage());
