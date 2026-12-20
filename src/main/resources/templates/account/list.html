@@ -5,6 +5,7 @@
     <header th:replace="~{fragments/common :: nav}"></header>
     <main class="container mt-4 mb-5">
         <h1 class="h3 mb-4">ユーザー管理</h1>
+        <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
         <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
 
         <div class="table-responsive">
@@ -31,6 +32,11 @@
                         <td>
                             <a class="btn btn-sm btn-outline-danger" th:if="${account.username != currentUsername}"
                                 th:href="@{/admin/users/{username}/password-reset(username=${account.username})}">パスワード初期化</a>
+                            <form class="d-inline" th:if="${account.locked}" th:action="@{/admin/users/{username}/unlock(username=${account.username})}"
+                                method="post" onsubmit="return confirm('ロックを解除しますか？');">
+                                <input type="hidden" name="versionNo" th:value="${account.versionNo}">
+                                <button type="submit" class="btn btn-sm btn-outline-primary">ロック解除</button>
+                            </form>
                         </td>
                     </tr>
                 </tbody>

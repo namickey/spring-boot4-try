@@ -14,6 +14,8 @@ public interface AccountMapper {
 
     int resetPassword(Account account);
 
+    int unlock(@Param("username") String username, @Param("versionNo") Integer versionNo);
+
     int updatePassword(Account account);
 
     int updateLoginSuccess(@Param("username") String username);

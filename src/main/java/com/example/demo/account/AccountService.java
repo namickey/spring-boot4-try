@@ -33,7 +33,7 @@ public class AccountService {
     }
 
     @Transactional(readOnly = true)
-    public Account getResetTarget(String username) {
+    public Account getManagedAccount(String username) {
         Account account = accountMapper.findByUsername(username);
         if (account == null) {
             throw new AppException(MessageConst.ME404);
@@ -55,6 +55,13 @@ public class AccountService {
         passwordHistoryMapper.insert(username, account.getPassword());
         passwordHistoryMapper.deleteOverLimit(username, PASSWORD_HISTRY_LIMIT);
         return temporaryPassword;
+    }
+
+    public void unlock(String username, Integer versionNo) {
+        int i = accountMapper.unlock(username, versionNo);
+        if (i == 0) {
+            throw new OptimisticLockingFailureException(MessageConst.ME901);
+        }
     }
 
     @Transactional(readOnly = true)

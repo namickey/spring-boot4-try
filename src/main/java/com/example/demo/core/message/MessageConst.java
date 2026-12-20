@@ -6,6 +6,7 @@ public final class MessageConst {
     public static final String MI002 = "MI002";
     public static final String MI003 = "MI003";
     public static final String MI004 = "MI004";
+    public static final String MI005 = "MI005";
     public static final String MW001 = "MW001";
     public static final String ME001 = "ME001";
     public static final String ME002 = "ME002";

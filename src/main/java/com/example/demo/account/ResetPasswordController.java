@@ -35,7 +35,7 @@ public class ResetPasswordController {
     @GetMapping("/admin/users/{username}/password-reset")
     public String confirm(@PathVariable String username, Authentication authentication, Model model) {
         rejectOwnAccount(username, authentication);
-        model.addAttribute("account", accountService.getResetTarget(username));
+        model.addAttribute("account", accountService.getManagedAccount(username));
         return "account/password-reset";
     }
 
@@ -46,7 +46,7 @@ public class ResetPasswordController {
         if (result.hasErrors()) {
             return "redirect:/admin/users";
         }
-        accountService.getResetTarget(username);
+        accountService.getManagedAccount(username);
 
         String temporaryPassword;
         try {
