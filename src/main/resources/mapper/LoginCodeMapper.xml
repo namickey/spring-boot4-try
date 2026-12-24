@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.account.LoginCodeMapper">
+
+    <insert id="insert">
+        INSERT INTO login_codes (username, code, expires_at, created_at, updated_at)
+        VALUES (#{username}, #{code}, DATEADD(MINUTE, 5, CURRENT_TIMESTAMP),CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+    </insert>
+
+    <delete id="delete">
+        DELETE FROM login_codes
+        WHERE username = #{username}
+    </delete>
+
+    <delete id="consume">
+        DELETE FROM login_codes
+        WHERE username = #{username}
+        AND code = #{code}
+        AND expires_at > CURRENT_TIMESTAMP
+    </delete>
+</mapper>

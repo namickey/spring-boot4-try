@@ -23,4 +23,6 @@ public interface AccountMapper {
     int updateFailedCount(@Param("username") String username);
 
     int lockout(@Param("username") String username);
+
+    int updateMfaEnabled(Account account);
 }

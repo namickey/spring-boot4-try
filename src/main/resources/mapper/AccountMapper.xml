@@ -5,7 +5,7 @@
 <mapper namespace="com.example.demo.account.AccountMapper">
 
     <select id="findByUsername" resultType="com.example.demo.account.Account">
-        SELECT username, roles, password, password_init, email, lockout, locked_at, failed_count, last_login_at, created_at, updated_at, version_no
+        SELECT username, roles, password, password_init, email, mfa_enabled, lockout, locked_at, failed_count, last_login_at, created_at, updated_at, version_no
         FROM accounts
         WHERE username = #{username}
     </select>
@@ -76,4 +76,13 @@
         WHERE username = #{username}
     </update>
 
+    <update id="updateMfaEnabled">
+        UPDATE accounts
+        SET mfa_enabled = #{mfaEnabled},
+            failed_count = 0,
+            updated_at = CURRENT_TIMESTAMP,
+            version_no = #{versionNo} + 1
+        WHERE username = #{username}
+        AND version_no = #{versionNo}
+    </update>
 </mapper>

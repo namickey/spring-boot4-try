@@ -122,4 +122,23 @@ public class AccountService {
             }
         }
     }
+
+    public void updateMfaEnabled(String username, String password, boolean enabled, Integer versionNo) {
+        Account account = accountMapper.findByUsername(username);
+        if (account.isLocked()) {
+            throw new AppException(MessageConst.ME902);
+        }
+        if (!passwordEncoder.matches(password, account.getPassword())) {
+            throw new AppException(MessageConst.ME905);
+        }
+
+        Account acc = new Account();
+        acc.setUsername(username);
+        acc.setMfaEnabled(enabled ? 1 : 0);
+        acc.setVersionNo(versionNo);
+        int i = accountMapper.updateMfaEnabled(acc);
+        if (i == 0) {
+            throw new OptimisticLockingFailureException(MessageConst.ME901);
+        }
+    }
 }

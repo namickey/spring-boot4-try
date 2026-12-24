@@ -22,6 +22,8 @@ public class Account {
 
     private String email;
 
+    private Integer mfaEnabled;
+
     private Integer lockout;
 
     private LocalDateTime lockedAt;

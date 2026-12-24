@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/common :: head('二段階認証設定の変更')}"></head>
+
+<body>
+    <header th:replace="~{fragments/common :: nav}"></header>
+    <main class="container mt-4 mb-5">
+        <h1 class="h3 mb-4">二段階認証設定の変更</h1>
+
+        <form th:action="@{/account/mfa/edit}" th:object="${editMfaForm}" method="post">
+            <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></div>
+            <div class="btn-group mb-3" role="group">
+                <input type="radio" class="btn-check" th:field="*{enabled}" value="true">
+                <label class="btn btn-outline-success" th:for="${#ids.prev('enabled')}">ON</label>
+                <input type="radio" class="btn-check" th:field="*{enabled}" value="false">
+                <label class="btn btn-outline-secondary" th:for="${#ids.prev('enabled')}">OFF</label>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" for="password">現在のパスワード</label>
+                <input type="password" autocomplete="current-password" class="form-control" id="password"
+                    th:field="*{password}" th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'" required>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+            </div>
+
+            <input type="hidden" th:field="*{versionNo}">
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">保存する</button>
+                <a class="btn btn-secondary" th:href="@{/}">キャンセル</a>
+            </div>
+        </form>
+    </main>
+</body>
+
+</html>

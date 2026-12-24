@@ -16,6 +16,7 @@
                 <span class="navbar-text text-light" sec:authorize="isAuthenticated()" sec:authentication="name">username</span>
                 <a class="btn btn-outline-light" th:href="@{/admin/users}" sec:authorize="hasRole('ADMIN')">ユーザー管理</a>
                 <a class="btn btn-outline-light" th:href="@{/account/password/edit}" sec:authorize="isAuthenticated()">パスワード変更</a>
+                <a class="btn btn-outline-light" th:href="@{/account/mfa/edit}" sec:authorize="isAuthenticated()">二段階認証</a>
                 <form class="d-inline" th:action="@{/logout}" method="post" sec:authorize="isAuthenticated()">
                     <button type="submit" class="btn btn-outline-light">ログアウト</button>
                 </form>
