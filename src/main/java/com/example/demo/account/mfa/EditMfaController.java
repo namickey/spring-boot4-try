@@ -1,4 +1,4 @@
-package com.example.demo.account;
+package com.example.demo.account.mfa;
 
 import java.util.Locale;
 
@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.example.demo.account.Account;
+import com.example.demo.account.AccountService;
 import com.example.demo.core.exception.AppException;
 import com.example.demo.core.message.MessageConst;
 

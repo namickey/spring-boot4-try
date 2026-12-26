@@ -11,7 +11,7 @@ import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.stereotype.Component;
 
 import com.example.demo.account.AccountService;
-import com.example.demo.account.LoginCodeService;
+import com.example.demo.account.mfa.LoginCodeService;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

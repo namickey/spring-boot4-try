@@ -1,4 +1,4 @@
-package com.example.demo.account;
+package com.example.demo.account.mfa;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

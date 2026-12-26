@@ -1,4 +1,4 @@
-package com.example.demo.account;
+package com.example.demo.account.mfa;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.SessionAttribute;
 
+import com.example.demo.account.AccountService;
 import com.example.demo.core.message.MessageConst;
 import com.example.demo.core.security.LoginSuccessHandler;
 

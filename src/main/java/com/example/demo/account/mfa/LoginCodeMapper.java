@@ -1,4 +1,4 @@
-package com.example.demo.account;
+package com.example.demo.account.mfa;
 
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
